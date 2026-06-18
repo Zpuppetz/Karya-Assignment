@@ -1,0 +1,30 @@
+# =============================================================================
+# Karya Evaluation Pipeline — Dependencies
+# =============================================================================
+
+# Core ML & NLP
+transformers>=4.36.0
+torch>=2.0.0
+sentencepiece>=0.1.99
+
+# Evaluation metrics
+sacrebleu>=2.3.1
+jiwer>=3.0.0
+
+# Datasets
+datasets>=3.0,<5.0
+
+# Data handling
+pandas>=2.0.0
+
+# Audio processing
+soundfile>=0.12.1
+librosa>=0.10.0
+
+# Configuration
+pyyaml>=6.0
+
+# Utilities
+tqdm>=4.65.0
+sacremoses>=0.1.0
+matplotlib>=3.7.0

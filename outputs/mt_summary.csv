@@ -1,0 +1,9 @@
+﻿model,topic,avg_bleu,avg_chrf,corpus_bleu,corpus_chrf
+Helsinki-NLP (Opus-MT),Healthcare,31.69,57.95,30.29,57.45
+Helsinki-NLP (Opus-MT),Agriculture,9.83,36.97,5.61,36.86
+Helsinki-NLP (Opus-MT),General/News,22.03,48.83,23.75,51.08
+Helsinki-NLP (Opus-MT),Overall,21.18,47.92,20.95,48.31
+Facebook NLLB-200,Healthcare,39.14,63.1,40.27,65.48
+Facebook NLLB-200,Agriculture,50.71,75.9,53.9,77.12
+Facebook NLLB-200,General/News,51.44,78.04,57.47,79.48
+Facebook NLLB-200,Overall,47.1,72.34,51.33,74.13

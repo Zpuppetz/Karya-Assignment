@@ -1,0 +1,65 @@
+# =============================================================================
+# Karya Evaluation Pipeline — Configuration
+# =============================================================================
+
+# Target language settings
+language:
+  name: "Hindi"
+  code: "hi"
+  nllb_code: "hin_Deva"          # NLLB BCP-47 style code for Hindi (Devanagari)
+  fleurs_code: "hi_in"           # FLEURS dataset language code
+
+# Machine Translation models
+mt_models:
+  model_a:
+    name: "Helsinki-NLP/opus-mt-en-hi"
+    label: "Helsinki-NLP (Opus-MT)"
+  model_b:
+    name: "facebook/nllb-200-distilled-600M"
+    label: "Facebook NLLB-200"
+
+# ASR model
+asr_model:
+  name: "openai/whisper-small"
+  label: "OpenAI Whisper Small"
+
+# MT evaluation metrics (using sacrebleu)
+mt_metrics:
+  - "bleu"
+  - "chrf"
+
+# ASR evaluation metrics
+asr_metrics:
+  - "wer"
+  - "cer"
+
+# ASR error analysis threshold
+asr_error_threshold: 0.3        # WER threshold for detailed error breakdown
+
+# Dataset settings
+datasets:
+  mt_eval:
+    path: "data/mt_eval_set.csv"
+    topics:
+      - "Healthcare"
+      - "Agriculture"
+      - "General/News"
+    sentences_per_topic: 5
+  fleurs:
+    name: "google/fleurs"
+    split: "test"
+    n_complex: 5                 # clips from complex topics
+    n_casual: 5                  # clips from casual/everyday topics
+
+# Output paths
+outputs:
+  mt_results: "outputs/mt_results.csv"
+  mt_summary: "outputs/mt_summary.csv"
+  asr_results: "outputs/asr_results.csv"
+
+# Tracking
+tracking:
+  directory: "tracking"
+  datasets_file: "tracking/datasets.json"
+  runs_file: "tracking/runs.json"
+  subscriptions_file: "tracking/subscriptions.json"
